@@ -1,0 +1,110 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		F8B88CA9BCC8B69D1F7E7029 /* Fanime.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Fanime.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CFC0F634B68DB4A7405196BE = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (Info.plist, ); target = 11A12F8B4B02500AA9958E0B; };
+		B27C49CE857B4DF117F52091 /* Fanime */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (CFC0F634B68DB4A7405196BE, ); path = Fanime; sourceTree = "<group>"; };
+		5A14EC305CB24EAA9180F170 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		9CAFE8EEC4DF7BD744926BF0 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		8D609849EED44986D8380BB1 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		11A12F8B4B02500AA9958E0B /* Fanime */ = {isa = PBXNativeTarget; buildConfigurationList = F619FA44C0D2B4EFE4568D29; buildPhases = (5A14EC305CB24EAA9180F170, 9CAFE8EEC4DF7BD744926BF0, 8D609849EED44986D8380BB1, ); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (B27C49CE857B4DF117F52091, ); name = Fanime; productName = Fanime; productReference = F8B88CA9BCC8B69D1F7E7029; productType = "com.apple.product-type.application"; };
+		747DC109C41ED0E00049A70E /* FanimeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FanimeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		641B9B4A64DC5B3A44839211 /* FanimeTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = FanimeTests; sourceTree = "<group>"; };
+		486A3680DC8A41190A6D6351 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		C237A8D3278D33E54292D129 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		82D9807B7470B95043BDC9E7 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		3B5485F457CC364633460F1E /* FanimeTests */ = {isa = PBXNativeTarget; buildConfigurationList = FB3A0A36C6C9EF5EF4D51676; buildPhases = (486A3680DC8A41190A6D6351, C237A8D3278D33E54292D129, 82D9807B7470B95043BDC9E7, ); buildRules = (); dependencies = (429B7F32BCE9B764186B00BB, ); fileSystemSynchronizedGroups = (641B9B4A64DC5B3A44839211, ); name = FanimeTests; productName = FanimeTests; productReference = 747DC109C41ED0E00049A70E; productType = "com.apple.product-type.bundle.unit-test"; };
+		A8AF9A1F6E4E129C04B09853 = {isa = PBXContainerItemProxy; containerPortal = 948FF9254C5CB80BCBAEE0E8; proxyType = 1; remoteGlobalIDString = 11A12F8B4B02500AA9958E0B; remoteInfo = app; };
+		429B7F32BCE9B764186B00BB = {isa = PBXTargetDependency; target = 11A12F8B4B02500AA9958E0B; targetProxy = A8AF9A1F6E4E129C04B09853; };
+		DE258FAF10335BBBF77DEDAB = {isa = PBXGroup; children = (F8B88CA9BCC8B69D1F7E7029, 747DC109C41ED0E00049A70E, ); name = Products; sourceTree = "<group>"; };
+		6C3A0931D770604E6F26A7C7 = {isa = PBXGroup; children = (B27C49CE857B4DF117F52091, 641B9B4A64DC5B3A44839211, DE258FAF10335BBBF77DEDAB, ); sourceTree = "<group>"; };
+		948FF9254C5CB80BCBAEE0E8 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1620; }; buildConfigurationList = 94E7984637A1AD3FCB301053; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, id, Base, ); mainGroup = 6C3A0931D770604E6F26A7C7; minimizedProjectReferenceProxies = 1; preferredProjectObjectVersion = 77; productRefGroup = DE258FAF10335BBBF77DEDAB; projectDirPath = ""; projectRoot = ""; targets = (11A12F8B4B02500AA9958E0B, 3B5485F457CC364633460F1E, ); };
+		CE0EC616406FFEA9DF25B30A /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+			ALWAYS_SEARCH_USER_PATHS = NO;
+			CLANG_ENABLE_MODULES = YES;
+			COPY_PHASE_STRIP = NO;
+			CODE_SIGN_STYLE = Automatic;
+			CURRENT_PROJECT_VERSION = 1;
+			MARKETING_VERSION = 1.0;
+			ENABLE_USER_SCRIPT_SANDBOXING = YES;
+			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			SDKROOT = iphoneos;
+			SWIFT_VERSION = 6.0;
+			TARGETED_DEVICE_FAMILY = "1,2";
+			GENERATE_INFOPLIST_FILE = YES;
+			GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+			DEBUG_INFORMATION_FORMAT = dwarf;
+			ENABLE_TESTABILITY = YES;
+			ONLY_ACTIVE_ARCH = YES;
+			SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			GCC_OPTIMIZATION_LEVEL = 0;
+		}; name = Debug; };
+		BFA40FD6E2534276397E3992 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+			ALWAYS_SEARCH_USER_PATHS = NO;
+			CLANG_ENABLE_MODULES = YES;
+			COPY_PHASE_STRIP = NO;
+			CODE_SIGN_STYLE = Automatic;
+			CURRENT_PROJECT_VERSION = 1;
+			MARKETING_VERSION = 1.0;
+			ENABLE_USER_SCRIPT_SANDBOXING = YES;
+			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			SDKROOT = iphoneos;
+			SWIFT_VERSION = 6.0;
+			TARGETED_DEVICE_FAMILY = "1,2";
+			GENERATE_INFOPLIST_FILE = YES;
+			GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+			DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			SWIFT_COMPILATION_MODE = wholemodule;
+			VALIDATE_PRODUCT = YES;
+		}; name = Release; };
+		94E7984637A1AD3FCB301053 = {isa = XCConfigurationList; buildConfigurations = (CE0EC616406FFEA9DF25B30A, BFA40FD6E2534276397E3992, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		96954EF48B3D7972070AF314 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			PRODUCT_BUNDLE_IDENTIFIER = id.situs.fanime;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
+			INFOPLIST_FILE = Fanime/Info.plist;
+			INFOPLIST_KEY_CFBundleDisplayName = fanime;
+			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+			INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+			INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+			INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+		}; name = Debug; };
+		623A1D011A087FF371EFCDA3 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+			PRODUCT_BUNDLE_IDENTIFIER = id.situs.fanime;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
+			INFOPLIST_FILE = Fanime/Info.plist;
+			INFOPLIST_KEY_CFBundleDisplayName = fanime;
+			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+			INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+			INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+			INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+		}; name = Release; };
+		F619FA44C0D2B4EFE4568D29 = {isa = XCConfigurationList; buildConfigurations = (96954EF48B3D7972070AF314, 623A1D011A087FF371EFCDA3, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		CF505E414361B184C5E3311C /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+			BUNDLE_LOADER = "$(TEST_HOST)";
+			TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fanime.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Fanime";
+			PRODUCT_BUNDLE_IDENTIFIER = id.situs.fanime.tests;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+		}; name = Debug; };
+		DFC736AD28B5B78A10ACD742 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+			BUNDLE_LOADER = "$(TEST_HOST)";
+			TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fanime.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Fanime";
+			PRODUCT_BUNDLE_IDENTIFIER = id.situs.fanime.tests;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+		}; name = Release; };
+		FB3A0A36C6C9EF5EF4D51676 = {isa = XCConfigurationList; buildConfigurations = (CF505E414361B184C5E3311C, DFC736AD28B5B78A10ACD742, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = 948FF9254C5CB80BCBAEE0E8;
+}
