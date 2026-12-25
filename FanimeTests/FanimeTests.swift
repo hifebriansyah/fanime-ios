@@ -63,4 +63,27 @@ struct FanimeTests {
         #expect(api.picture("/api/image?id=1&url=https%3A%2F%2Fx")?.absoluteString == "http://h:1/api/image?id=1&url=https%3A%2F%2Fx")
         #expect(api.picture("") == nil)
     }
+
+    @Test func remoteCodes() {
+        #expect(["fanime://remote/012345", " 012 345 ", "012-345"].map(Remote.code(in:)) == ["012345", "012345", "012345"])
+        #expect(["12345", "https://a.example/123456", "fanime://remote/1234567"].allSatisfy { Remote.code(in: $0) == nil })
+    }
+
+    @Test func remoteOrders() throws {
+        func json(_ command: RemoteCommand) throws -> String {
+            let coder = JSONEncoder()
+            coder.outputFormatting = .sortedKeys
+            return String(decoding: try coder.encode(RemoteOrder(code: "1", command: command)), as: UTF8.self)
+        }
+        #expect(try json(.toggle) == #"{"code":"1","do":"toggle"}"#)
+        #expect(try json(.jump(-10)) == #"{"code":"1","do":"jump","value":-10}"#)
+        #expect(try json(.open(7, 3)) == #"{"code":"1","do":"open","ep":3,"id":7}"#)
+    }
+
+    @Test func remotePositionGoesOn() throws {
+        let news = try read(RemoteNews.self, #"{"version":5,"online":true,"ageMs":2000,"state":{"id":7,"title":"A","ep":1,"playing":true,"time":10,"length":100,"rate":1.5}}"#)
+        #expect(news.state?.position(after: 2) == 13)
+        #expect(news.state?.position(after: 900) == 100)
+        #expect(try read(RemoteNews.self, #"{"version":5,"online":false,"ageMs":0,"state":null}"#).state == nil)
+    }
 }

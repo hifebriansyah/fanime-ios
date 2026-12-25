@@ -3,9 +3,12 @@ import SwiftUI
 /// One anime and its episodes. The server is asked again and again, so downloads show how far they are.
 struct AnimePage: View {
     let api: Api
+    let remote: Remote
     let id: Int
     let title: String
     let cover: String?
+    /// opens the remote control
+    let onRemote: () -> Void
     @State private var detail: Detail?
     @State private var failed: String?
     @State private var newestFirst = true
@@ -90,7 +93,9 @@ struct AnimePage: View {
 
     private func tap(_ episode: Episode) {
         guard let detail else { return }
-        if episode.downloaded {
+        if episode.downloaded, remote.code != nil {
+            Task { if await remote.send(.open(id, episode.number)) { onRemote() } }
+        } else if episode.downloaded {
             watching = Watching(anime: detail.anime, episode: episode.number, downloaded: detail.all.filter(\.downloaded).map(\.number))
         } else if episode.downloadJob?.going != true {
             download([episode.number])

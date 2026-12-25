@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Route: Hashable {
-    case search, downloads
+    case search, downloads, remote, scan
     case anime(Int, String, String?)
 }
 
@@ -19,6 +19,7 @@ struct Home: View {
     @State private var path: [Route] = []
     @State private var changing = false
     @State private var message: String?
+    @State private var remote = Remote()
     @Environment(\.scenePhase) private var phase
 
     var body: some View {
@@ -36,16 +37,25 @@ struct Home: View {
                 switch route {
                 case .search: Search(api: api)
                 case .downloads: DownloadsPage(api: api)
-                case let .anime(id, title, cover): AnimePage(api: api, id: id, title: title, cover: cover)
+                case .scan: ScanPage(remote: remote) { path = [.remote] }
+                case .remote: RemotePage(remote: remote)
+                case let .anime(id, title, cover): AnimePage(api: api, remote: remote, id: id, title: title, cover: cover) { path.append(.remote) }
                 }
             }
             // also when coming back from another page, which may have changed the list
             .task(id: [phase == .active, path.isEmpty]) { if phase == .active, path.isEmpty { await load() } }
         }
         .toast($message)
+        .onOpenURL { link in // fanime://remote/123456, from the phone's own camera app
+            guard let code = Remote.code(in: link.absoluteString) else { return }
+            Task { if let problem = await remote.join(code) { message = problem } else { path = [.remote] } }
+        }
+        .onChange(of: remote.code) { if remote.code == nil, path.last == .remote { path.removeLast() } }
+        .onChange(of: remote.message) { if let said = remote.message { (message, remote.message) = (said, nil) } }
         .sheet(isPresented: $changing) { SettingsSheet(api: api) { new in
             if new != api {
                 api = new
+                remote.api = new
                 (lists, disk, failed) = (nil, nil, nil)
             }
             Task { await load() }
@@ -57,6 +67,8 @@ struct Home: View {
             Image("logo").resizable().frame(width: 48, height: 48).accessibilityLabel("fanime")
             Spacer()
             DiskBadge(disk: disk) { message = $0 }.padding(.trailing, 4)
+            Button { path.append(remote.code == nil ? .scan : .remote) } label: { Icon("cast").foregroundStyle(remote.code == nil ? Color.ink : .brand).frame(width: 40, height: 44).contentShape(.rect) }
+                .buttonStyle(.plain).accessibilityLabel("Remote control")
             IconButton(icon: "download", label: "Downloads") { path.append(.downloads) }
             IconButton(icon: "settings", label: "Settings") { changing = true }
             IconButton(icon: "search", label: "Search") { path.append(.search) }

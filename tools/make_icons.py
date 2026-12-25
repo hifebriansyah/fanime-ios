@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LUCIDE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "guru-web/node_modules/lucide-react"
 OUT = ROOT / "Fanime/Assets.xcassets"
-ICONS = ["arrow-left", "arrow-up-down", "bookmark", "download", "maximize-2", "minimize-2", "pause", "picture-in-picture-2", "play", "search", "server", "settings", "skip-back", "skip-forward", "x"]
+ICONS = ["arrow-left", "arrow-up-down", "bookmark", "cast", "download", "maximize-2", "minimize-2", "pause", "picture-in-picture-2", "play", "search", "server", "settings", "skip-back", "skip-forward", "volume-2", "volume-x", "x"]
 INFO = {"info": {"author": "xcode", "version": 1}}
 
 

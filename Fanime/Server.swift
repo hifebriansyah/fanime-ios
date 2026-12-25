@@ -25,9 +25,11 @@ func serverAddress(_ text: String) -> String? {
 /// What the server said about a request it refused.
 struct Refused: LocalizedError {
     let message: String
+    let status: Int
     var errorDescription: String? { message }
 
     init(_ status: Int, _ body: Data = Data()) {
+        self.status = status
         let text = String(decoding: body.prefix(400), as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
         message = text.isEmpty || text.count > 200 ? "The server answered \(status)" : text
     }

@@ -7,6 +7,19 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>id.situs.fanime.remote</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fanime</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>fanime scans the code of the web page you want to control.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>fanime gets its lists and videos from the computer on your own network.</string>
 	<key>UIBackgroundModes</key>

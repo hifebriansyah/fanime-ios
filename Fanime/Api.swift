@@ -28,6 +28,15 @@ struct Api: Equatable, Sendable {
         try await post("/api/download", Order(mediaId: id, title: title, episodes: episodes))
     }
 
+    /// What the web page with this code is doing. Waits up to ten seconds for something newer than `version`.
+    func remote(_ code: String, after version: Int) async throws -> RemoteNews {
+        try await get("/api/remote/state?code=\(code)&phone=\(Remote.phone)&name=\(Self.coded(await Remote.name))&v=\(version)", timeout: 20)
+    }
+
+    func command(_ code: String, _ command: RemoteCommand) async throws { try await post("/api/remote/command", RemoteOrder(code: code, command: command)) }
+
+    func leave(_ code: String) async throws { try await post("/api/remote/leave", ["code": code, "phone": Remote.phone]) }
+
     func video(_ id: Int, _ title: String, _ episode: Int) -> URL { url("/video/\(id)/\(episode)?title=" + Self.coded(title)) }
 
     /// Most pictures come from the server, some straight from their site.

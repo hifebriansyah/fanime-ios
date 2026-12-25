@@ -1,8 +1,7 @@
 # fanime for iOS
 
 The native iPhone and iPad app of [fanime](https://github.com/hifebriansyah/fanime-web) (project `../fanime-web`; the Android app is
-`../fanime-android`): browse anime, have the server download episodes, and watch them. Swift and SwiftUI, no WebView; iOS 17 and later. The server
-needs no change for it.
+`../fanime-android`): browse anime, have the server download episodes, and watch them. Swift and SwiftUI, no WebView; iOS 17 and later.
 
 ## What it does
 
@@ -11,6 +10,8 @@ needs no change for it.
   episodes or only the latest, turn the order around, add it to or remove it from My List.
 - **Player**: turns to landscape. Tap for the controls, double-tap a side for 5 seconds back or forward, pinch to fill the screen. Previous and next
   episode, six speeds, Skip Intro and Skip Outro, and a countdown to the next episode. Picture in picture where the device has it.
+- **Remote control** for the web page: tap the cast icon and scan the QR code the page shows, or type its six digits (the simulator has no
+  camera). A downloaded episode then plays on the web page.
 - **Downloads**: what is queued and running, and the history.
 - **Settings**: the server's address, and the server's own settings (AniList user, speed limit, automatic downloads). The latter count for everyone.
 
@@ -42,7 +43,8 @@ To try it without touching the real list and videos, run a copy of the server on
 | `Fanime/Anime.swift` | An anime, its episodes and downloads, as the server sends them |
 | `Fanime/Api.swift` | The server's API |
 | `Fanime/Playback.swift` | The player's state: skip times, next episode, speeds |
+| `Fanime/Remote.swift` | The connection to the web page this phone controls |
 | `Fanime/Server.swift` | The server's address |
 | `Fanime/Pictures.swift` | Loading and keeping covers |
-| `Fanime/UI/` | The lists, an anime, downloads, settings, the player, colours |
+| `Fanime/UI/` | The lists, an anime, downloads, settings, the player, the remote control and its scanner, colours |
 | `tools/make_icons.py` | Writes `Assets.xcassets`: the icons ([Lucide](https://lucide.dev), ISC License), the logo and the app icon (needs Pillow) |
