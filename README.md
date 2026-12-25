@@ -32,8 +32,8 @@ xcodebuild -project Fanime.xcodeproj -scheme Fanime -destination 'platform=iOS S
 For a real iPhone, choose your team in Xcode under Signing & Capabilities. No other packages are needed. The folders are synchronized: a new file
 in them is part of the app without a change to the project file.
 
-To try it without touching the real list and videos, run a copy of the server on this computer: change `defaultPort` in the copy's `main.go`, start it
-with another `HOME`, and give the app in the simulator that address, e.g. `127.0.0.1:3902`.
+To try it without touching the real list and videos, run a copy of the server on this computer: change `defaultPort` and the
+`/home/mf/...` paths in the copy's `main.go`, start it, and give the app in the simulator that address, e.g. `127.0.0.1:3902`.
 
 ## Files
 
