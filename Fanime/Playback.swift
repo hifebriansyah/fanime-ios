@@ -54,6 +54,8 @@ struct Watching: Identifiable {
     let anime: Anime
     let episode: Int
     let downloaded: [Int]
+    /// the one of them that is still being downloaded
+    var early: Int?
     var id: Int { episode }
 }
 
@@ -70,18 +72,23 @@ final class Playback {
     private(set) var waiting = true
     private(set) var failed = false
     private(set) var rate: Float = 1
+    /// How much of the playing episode is on the server; less than 1 while it is still being downloaded.
+    private(set) var part = 1.0
     /// seconds until the next episode starts by itself
     private(set) var countdown: Int?
     private var sections: [Section] = []
     private let api: Api
     private let downloaded: Set<Int>
+    private let early: Int?
     @ObservationIgnored private var counting: Task<Void, Never>?
     @ObservationIgnored private var asking: Task<Void, Never>?
+    @ObservationIgnored private var following: Task<Void, Never>?
 
     init(_ watching: Watching, api: Api) {
         anime = watching.anime
         episode = watching.episode
         downloaded = Set(watching.downloaded)
+        early = watching.early
         self.api = api
     }
 
@@ -98,6 +105,7 @@ final class Playback {
     func stop() {
         cancelNext()
         asking?.cancel()
+        following?.cancel()
         player.pause()
         player.replaceCurrentItem(with: nil)
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
@@ -107,6 +115,12 @@ final class Playback {
         cancelNext()
         episode = number
         (time, length, failed, waiting, sections) = (0, 0, false, true, [])
+        following?.cancel()
+        part = 1
+        if number == early {
+            let id = anime.id
+            follow { $0.active.flatMap { $0.mediaId == id && $0.episode == number ? min(0.999, $0.part) : nil } ?? 1 }
+        }
         // the address has no extension, so AVFoundation is told what it is
         let item = AVPlayerItem(asset: AVURLAsset(url: api.video(anime.id, anime.title, number), options: [AVURLAssetOverrideMIMETypeKey: "video/mp4"]))
         item.audioTimePitchAlgorithm = .timeDomain
@@ -118,6 +132,17 @@ final class Playback {
         asking = Task {
             let found = try? await api.skips(mal: mal, episode: number)
             if !Task.isCancelled, let found { sections = found }
+        }
+    }
+
+    /// Asks how far the download is, until it is over.
+    private func follow(_ ask: @escaping @MainActor (Downloads) -> Double) {
+        part = 0
+        following = Task {
+            while !Task.isCancelled, part < 1 {
+                if let now = try? await api.downloads(), !Task.isCancelled { part = ask(now) }
+                try? await Task.sleep(for: .seconds(2))
+            }
         }
     }
 
@@ -147,7 +172,9 @@ final class Playback {
 
     func go(to seconds: Double) {
         cancelNext()
-        let target = min(max(0, seconds), length > 0 ? length : seconds)
+        // while it is still being downloaded, only the part that is on the server can be reached
+        let end = part < 1 ? max(time, length * part - 30) : length
+        let target = min(max(0, seconds), length > 0 ? end : seconds)
         time = target
         player.seek(to: CMTime(seconds: target, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
     }

@@ -18,12 +18,14 @@ struct FanimeTests {
         let detail = try read(Detail.self, """
         {"anime":{"id":1,"title":"A"},"description":"","inList":true,"episodes":[
         {"number":1,"downloaded":true,"sizeBytes":205023262},
-        {"number":2,"downloaded":false,"sizeBytes":0,"downloadJob":{\(job),"episode":2,"state":"downloading","downloadedBytes":10485760,"totalBytes":20971520,"speedBps":524288,"percent":50}},
+        {"number":2,"downloaded":false,"sizeBytes":0,"downloadJob":{\(job),"episode":2,"state":"downloading","downloadedBytes":10485760,"totalBytes":20971520,"speedBps":524288,"percent":50,"playable":true}},
         {"number":3,"downloaded":false,"sizeBytes":0,"downloadJob":{\(job),"episode":3,"state":"error","downloadedBytes":0,"totalBytes":0,"speedBps":0,"percent":0,"error":"no results"}},
         {"number":4,"downloaded":false,"sizeBytes":0,"downloadJob":{\(job),"episode":4,"state":"queued","downloadedBytes":0,"totalBytes":0,"speedBps":0,"percent":0}},
         {"number":5,"downloaded":false,"sizeBytes":0}]}
         """)
-        #expect(detail.all.map(\.status.text) == ["Downloaded • 195.5 MB", "50% • 10.0 MB / 20.0 MB • 512 KB/s", "Error: no results", "Queued", "Tap to download"])
+        #expect(detail.all.map(\.status.text) == ["Downloaded • 195.5 MB", "50% • 10.0 MB / 20.0 MB • 512 KB/s • Tap to play", "Error: no results", "Queued", "Tap to download"])
+        #expect(detail.all.map(\.playable) == [true, true, false, false, false])
+        #expect(detail.all.first(where: \.early)?.number == 2)
         #expect(detail.missing == [3, 5]) // not the ones on their way
         #expect(detail.latest == [5])
     }

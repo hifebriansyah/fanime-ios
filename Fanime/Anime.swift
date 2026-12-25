@@ -35,6 +35,8 @@ struct Job: Decodable, Equatable, Sendable {
     let speedBps: Double?
     let percent: Int?
     let error: String?
+    /// enough is here to start watching
+    let playable: Bool?
 
     /// it is on its way or waits for its turn
     var going: Bool { ["queued", "fetching", "downloading"].contains(state) }
@@ -47,6 +49,9 @@ struct Episode: Decodable, Equatable, Identifiable, Sendable {
     let downloadJob: Job?
 
     var id: Int { number }
+    /// it can be played before the download is complete
+    var early: Bool { !downloaded && downloadJob?.state == "downloading" && downloadJob?.playable == true }
+    var playable: Bool { downloaded || early }
 
     enum Tone { case plain, busy, waiting, bad }
 
@@ -56,7 +61,7 @@ struct Episode: Decodable, Equatable, Identifiable, Sendable {
         guard let job = downloadJob else { return ("Tap to download", .plain) }
         switch job.state {
         case "fetching": return ("Fetching URL...", .busy)
-        case "downloading": return (job.progress, .busy)
+        case "downloading": return (job.progress + (early ? " • Tap to play" : ""), .busy)
         case "queued": return ("Queued", .waiting)
         case "error": return ("Error: \(job.error ?? "failed")", .bad)
         default: return ("Tap to download", .plain)
@@ -65,6 +70,11 @@ struct Episode: Decodable, Equatable, Identifiable, Sendable {
 }
 
 extension Job {
+    var part: Double {
+        guard let downloadedBytes, let totalBytes, totalBytes > 0 else { return 0 }
+        return min(1, max(0, downloadedBytes / totalBytes))
+    }
+
     /// "42% • 80.1 MB / 190.5 MB • 1.0 MB/s"
     var progress: String {
         let size = sizeLabel(downloadedBytes ?? 0) + ((totalBytes ?? 0) > 0 ? " / \(sizeLabel(totalBytes!))" : "")
